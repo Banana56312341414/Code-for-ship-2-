@@ -1,0 +1,62 @@
+const int trigPin = 3;
+const int echoPin = 2;
+
+const int ledVerde = 5;
+const int ledGalben = 6;
+const int ledRosu = 7;
+
+const int buzzer = 8;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  pinMode(ledVerde, OUTPUT);
+  pinMode(ledGalben, OUTPUT);
+  pinMode(ledRosu, OUTPUT);
+
+  pinMode(buzzer, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+  long duration;
+  float distance;
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = duration * 0.034 / 2;
+
+  Serial.println(distance);
+
+  if (distance > 30) {
+    digitalWrite(ledVerde, HIGH);
+    digitalWrite(ledGalben, LOW);
+    digitalWrite(ledRosu, LOW);
+    noTone(buzzer);
+  }
+  else if (distance > 15) {
+    digitalWrite(ledVerde, LOW);
+    digitalWrite(ledGalben, HIGH);
+    digitalWrite(ledRosu, LOW);
+
+    int delayTime = map(distance, 15, 30, 100, 600);
+
+    tone(buzzer, 1000);
+    delay(delayTime);
+    noTone(buzzer);
+    delay(delayTime);
+  }
+  else {
+    digitalWrite(ledVerde, LOW);
+    digitalWrite(ledGalben, LOW);
+    digitalWrite(ledRosu, HIGH);
+    tone(buzzer, 1000);
+  }
+}
